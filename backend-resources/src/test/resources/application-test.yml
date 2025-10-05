@@ -1,0 +1,25 @@
+server:
+  port: 9191
+
+spring:
+  application:
+    name: backend-resources-test
+
+  security:
+    oauth2:
+      resource server:
+        jwt:
+          issuer-uri: http://localhost:8080/auth/realms/ITM
+
+keycloak:
+  realm: ITM
+  resource: backend-resources
+  auth-server-url: http://localhost:8080/auth
+  credentials:
+    secret: 8oaTa789EtqvdlJEoI6ncEYOsbF92qMV
+
+logging:
+  level:
+    com.itm.space.backendresources: DEBUG
+    org.keycloak: WARN
+    org.springframework.web: DEBUG
